@@ -1,26 +1,47 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Theme: dark tech, matching the LinkedIn banner.
+ * One accent colour (teal); "accent-strong" is only a lighter hover/focus shade.
+ * Use as Tailwind utilities, e.g. bg-navy-950, text-accent, border-line.
+ */
+@theme {
+  --color-navy-950: #0b1426; /* page background */
+  --color-navy-900: #101b31; /* raised surfaces (cards) */
+  --color-navy-800: #17243f; /* hover surfaces */
+  --color-line: #22314f; /* soft borders */
+
+  --color-accent: #2dd4bf; /* teal */
+  --color-accent-strong: #5eead4; /* lighter teal for hover/focus */
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* keep anchored sections clear of the sticky navbar */
+    scroll-padding-top: 5rem;
+    color-scheme: dark;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-navy-950 font-sans text-slate-300 antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent/30 text-white;
+  }
+
+  /* visible keyboard focus everywhere */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }

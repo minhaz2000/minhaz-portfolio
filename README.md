@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Md. Minhazur Rahman Mim: Portfolio
 
-## Getting Started
+Personal portfolio website built with Next.js (App Router), TypeScript, Tailwind CSS and Framer Motion. Deployed on Vercel.
 
-First, run the development server:
+## Quick start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then fill in the values
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Editing content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**All text, links and image paths live in one file: [`src/data/content.ts`](src/data/content.ts).**
+Components only read from it, so you never need to touch them to update the site.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- A value written as `"TODO: ..."` counts as "not provided yet". Links and icons with a TODO value are hidden.
+- Images (profile photo, project covers, gallery) show a placeholder until the file exists in `public/`.
+- The type definitions are in [`src/data/types.ts`](src/data/types.ts).
 
-## Learn More
+### Where files go
 
-To learn more about Next.js, take a look at the following resources:
+| What | Path |
+| --- | --- |
+| Profile photo | `public/images/profile.jpg` |
+| CV (PDF) | `public/cv/Md-Minhazur-Rahman-Mim-CV.pdf` |
+| Project covers | `public/images/projects/<slug>.jpg` |
+| Gallery photos | `public/gallery/<event-slug>/<file>.jpg` (then list them in `content.ts`) |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Environment variables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+See [`.env.example`](.env.example).
 
-## Deploy on Vercel
+| Variable | Purpose |
+| --- | --- |
+| `RESEND_API_KEY` | API key for sending contact-form emails through Resend |
+| `CONTACT_TO_EMAIL` | Inbox that receives contact-form messages |
+| `CONTACT_FROM_EMAIL` | Sender address (`onboarding@resend.dev` until a domain is verified) |
+| `NEXT_PUBLIC_SITE_URL` | Public site URL, used for SEO, sitemap and Open Graph |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | Run ESLint |
+
+## Project structure
+
+```
+src/
+  app/             # routes (App Router), layout, global styles
+  components/
+    layout/        # navbar, footer, background
+    sections/      # one component per home-page section
+    ui/            # small reusable pieces (buttons, cards, pills)
+  data/
+    content.ts     # ALL site content
+    types.ts       # content types
+  lib/             # helpers and site config
+public/            # images, CV, gallery
+```
