@@ -1,6 +1,5 @@
 import { Resend } from "resend";
-import { z } from "zod";
-import { contactSchema, type ContactResponse } from "@/lib/contact-schema";
+import { contactSchema, fieldErrorsOf, type ContactResponse } from "@/lib/contact-schema";
 import { rateLimit } from "@/lib/rate-limit";
 
 /**
@@ -40,7 +39,7 @@ export async function POST(request: Request) {
     // honeypot filled → pretend it worked, so bots learn nothing
     if (parsed.error.issues.some((i) => i.path[0] === "company")) return json({ ok: true });
     return json(
-      { ok: false, error: "Please check the highlighted fields.", fieldErrors: z.flattenError(parsed.error).fieldErrors },
+      { ok: false, error: "Please check the highlighted fields.", fieldErrors: fieldErrorsOf(parsed.error) },
       400,
     );
   }

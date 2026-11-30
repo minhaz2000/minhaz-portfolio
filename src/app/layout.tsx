@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import { identity } from "@/data/content";
+import { hero, identity, researchInterests } from "@/data/content";
 import { siteUrl } from "@/lib/site";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -11,24 +11,57 @@ import "./globals.css";
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 // Serif for the name, tagline and headings (academic feel)
+// Only weight 400 is used, which keeps the font files small.
 const newsreader = Newsreader({
   variable: "--font-newsreader",
   subsets: ["latin"],
+  weight: "400",
   style: ["normal", "italic"],
 });
 
-// Full SEO metadata (Open Graph, JSON-LD, etc.) is added in Phase 7.
+/** Site-wide SEO defaults. Pages override title/description where needed. */
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: `${identity.name} · ${identity.title}`,
     template: `%s | ${identity.name}`,
   },
+  description: hero.oneLiner,
+  applicationName: identity.name,
+  authors: [{ name: identity.name, url: siteUrl }],
+  creator: identity.name,
+  keywords: [
+    identity.name,
+    "medical imaging",
+    "deep learning",
+    "machine learning engineer",
+    ...researchInterests.map((r) => r.title),
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: identity.name,
+    title: `${identity.name} · ${identity.title}`,
+    description: hero.oneLiner,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${identity.name} · ${identity.title}`,
+    description: hero.oneLiner,
+  },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable}`}>
+    <html
+      lang="en"
+      // lets Next.js turn off smooth scrolling during route changes
+      data-scroll-behavior="smooth"
+      className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable}`}
+    >
       <body className="flex min-h-screen flex-col">
         {/* focus target for "Back to top" */}
         <div id="top" tabIndex={-1} className="outline-none" />
@@ -45,7 +78,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </main>
           <Footer />
         </MotionProvider>
-        <Analytics />
+        {/* Vercel Analytics only exists on Vercel deployments (avoids a 404 elsewhere) */}
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
   );

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Trophy } from "lucide-react";
 import { projectCategories, projects } from "@/data/content";
 import { cn } from "@/lib/utils";
@@ -36,7 +36,7 @@ export function ProjectsGrid({ covers }: { covers: Record<string, boolean> }) {
             )}
           >
             {f}
-            <span className="ml-2 font-mono text-[11px] text-slate-500">{count(f)}</span>
+            <span className="ml-2 font-mono text-[11px] text-slate-400">{count(f)}</span>
           </button>
         ))}
       </div>
@@ -44,14 +44,13 @@ export function ProjectsGrid({ covers }: { covers: Record<string, boolean> }) {
         Showing {visible.length} {visible.length === 1 ? "project" : "projects"}
       </p>
 
-      <motion.ul layout className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout" initial={false}>
+      <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <AnimatePresence initial={false}>
           {visible.map((p) => {
             const n = projects.indexOf(p) + 1;
             return (
-              <motion.li
+              <m.li
                 key={p.slug}
-                layout
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.98 }}
@@ -65,7 +64,7 @@ export function ProjectsGrid({ covers }: { covers: Record<string, boolean> }) {
                     className="aspect-[16/10] border-b border-line"
                   />
                   <div className="flex flex-1 flex-col p-5">
-                    <p className="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-slate-500">
+                    <p className="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-slate-400">
                       <span>
                         P-{String(n).padStart(2, "0")} · {p.category}
                       </span>
@@ -107,11 +106,11 @@ export function ProjectsGrid({ covers }: { covers: Record<string, boolean> }) {
                     <ProjectLinks project={p} className="mt-auto pt-6" />
                   </div>
                 </article>
-              </motion.li>
+              </m.li>
             );
           })}
         </AnimatePresence>
-      </motion.ul>
+      </ul>
     </>
   );
 }

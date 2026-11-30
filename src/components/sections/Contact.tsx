@@ -36,7 +36,7 @@ export function Contact() {
               </li>
             ))}
           </ul>
-          <p className="mt-8 font-mono text-xs text-slate-500">{identity.location}</p>
+          <p className="mt-8 font-mono text-xs text-slate-400">{identity.location}</p>
         </Reveal>
 
         <Reveal delay={0.08}>

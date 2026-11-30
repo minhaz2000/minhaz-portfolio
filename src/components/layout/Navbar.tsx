@@ -80,7 +80,7 @@ export function Navbar() {
       <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         <Link href="/" className="flex items-baseline gap-3 rounded-sm" aria-label={`${identity.name}, home`}>
           <span className="font-serif text-xl text-white">{identity.shortName}</span>
-          <span className="hidden font-mono text-[11px] tracking-widest text-slate-500 sm:inline">
+          <span className="hidden font-mono text-[11px] tracking-widest text-slate-400 sm:inline">
             {identity.monogram}
           </span>
         </Link>

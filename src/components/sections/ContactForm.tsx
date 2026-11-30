@@ -3,8 +3,7 @@
 import { useState } from "react";
 import { CheckCircle2, Send } from "lucide-react";
 import { contact, identity } from "@/data/content";
-import { contactSchema, type ContactInput, type ContactResponse } from "@/lib/contact-schema";
-import { z } from "zod";
+import { contactSchema, fieldErrorsOf, type ContactInput, type ContactResponse } from "@/lib/contact-schema";
 import { cn } from "@/lib/utils";
 
 type FieldErrors = Partial<Record<keyof ContactInput, string[]>>;
@@ -36,7 +35,7 @@ export function ContactForm() {
     // instant client-side check (the server checks again)
     const parsed = contactSchema.safeParse(values);
     if (!parsed.success) {
-      setFieldErrors(z.flattenError(parsed.error).fieldErrors);
+      setFieldErrors(fieldErrorsOf(parsed.error));
       setStatus("error");
       setError("Please check the highlighted fields.");
       return;

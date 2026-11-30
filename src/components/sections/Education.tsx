@@ -36,7 +36,7 @@ export function Education() {
           <ul className="mt-4">
             {certifications.map((c) => (
               <li key={c.title} className="border-t border-line py-5">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">{c.date}</p>
+                <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">{c.date}</p>
                 <p className="mt-1.5 leading-snug text-slate-100">
                   {hasValue(c.url) ? (
                     <a

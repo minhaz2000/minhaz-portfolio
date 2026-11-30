@@ -1,4 +1,6 @@
 import { Hero } from "@/components/sections/Hero";
+import { JsonLd } from "@/components/JsonLd";
+import { articlesJsonLd, personJsonLd } from "@/lib/jsonld";
 import { About } from "@/components/sections/About";
 import { ResearchInterests } from "@/components/sections/ResearchInterests";
 import { Publications } from "@/components/sections/Publications";
@@ -16,6 +18,7 @@ import { Contact } from "@/components/sections/Contact";
 export default function Home() {
   return (
     <>
+      <JsonLd data={[personJsonLd(), ...articlesJsonLd()]} />
       <Hero />
       <About />
       <ResearchInterests />

@@ -31,6 +31,8 @@ export type Scene = {
 
 /** Elapsed time used for the single static frame in reduced-motion mode. */
 const STATIC_FRAME_T = 4200;
+/** Frame budget: 30 fps is plenty for slow ambient motion and halves the work. */
+const FRAME_MS = 1000 / 30;
 
 export function useCanvasScene(
   canvasRef: RefObject<HTMLCanvasElement | null>,
@@ -50,8 +52,11 @@ export function useCanvasScene(
     let onScreen = true;
     let last = 0;
     let elapsed = 0;
+    // the animation starts only once the browser is idle after page load,
+    // so it never competes with the first paint / hydration
+    let ready = false;
 
-    const running = () => !reduceMotion.matches && !document.hidden && onScreen;
+    const running = () => ready && !reduceMotion.matches && !document.hidden && onScreen;
 
     function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -67,16 +72,18 @@ export function useCanvasScene(
     }
 
     function loop(now: number) {
-      const dt = Math.min(now - last, 50); // clamp after tab switches
-      last = now;
-      elapsed += dt;
-      scene.draw(state, elapsed, dt);
       raf = requestAnimationFrame(loop);
+      const dt = now - last;
+      if (dt < FRAME_MS - 1) return; // skip frames above 30 fps
+      last = now;
+      elapsed += Math.min(dt, 50); // clamp after tab switches
+      scene.draw(state, elapsed, Math.min(dt, 50));
     }
 
     function update() {
       cancelAnimationFrame(raf);
       if (running()) {
+        if (elapsed === 0) elapsed = STATIC_FRAME_T; // continue from the static frame
         last = performance.now();
         raf = requestAnimationFrame(loop);
       } else if (reduceMotion.matches) {
@@ -109,8 +116,26 @@ export function useCanvasScene(
     resize();
     update();
 
+    // start after load + idle (setTimeout fallback for Safari, which lacks requestIdleCallback)
+    const idle = window.requestIdleCallback as typeof window.requestIdleCallback | undefined;
+    let idleId = 0;
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+    const begin = () => {
+      ready = true;
+      update();
+    };
+    const scheduleStart = () => {
+      if (idle) idleId = idle(begin, { timeout: 2500 });
+      else timeoutId = setTimeout(begin, 1200);
+    };
+    if (document.readyState === "complete") scheduleStart();
+    else window.addEventListener("load", scheduleStart, { once: true });
+
     return () => {
       cancelAnimationFrame(raf);
+      if (idle) window.cancelIdleCallback(idleId);
+      clearTimeout(timeoutId);
+      window.removeEventListener("load", scheduleStart);
       visibility.disconnect();
       resizer.disconnect();
       document.removeEventListener("visibilitychange", update);

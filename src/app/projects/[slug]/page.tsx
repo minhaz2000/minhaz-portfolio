@@ -11,7 +11,10 @@ import { Pill } from "@/components/ui/Pill";
 import { ProjectCover } from "@/components/ui/ProjectCover";
 import { ProjectLinks } from "@/components/ui/ProjectLinks";
 
-/** One static page per project, generated at build time. */
+/**
+ * One static page per project, generated at build time.
+ * Unknown slugs get a real HTTP 404 from src/proxy.ts.
+ */
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
@@ -19,7 +22,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
-  if (!project) return {};
+  if (!project) return { title: "Page not found" };
   return { title: project.title, description: project.summary };
 }
 

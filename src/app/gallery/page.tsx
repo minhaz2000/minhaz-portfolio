@@ -8,6 +8,8 @@ import { GalleryGrid } from "@/components/gallery/GalleryGrid";
 export const metadata: Metadata = {
   title: "Gallery",
   description: `Photos from hackathons, events and research life of ${identity.name}.`,
+  alternates: { canonical: "/gallery" },
+  openGraph: { url: "/gallery" },
 };
 
 export default function GalleryPage() {

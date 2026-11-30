@@ -99,7 +99,7 @@ export function Lightbox({
           {photo.size ? (
             <Image src={photo.src} alt={photo.alt} fill sizes="100vw" className="object-contain" />
           ) : (
-            <div className="grid size-full place-items-center border border-dashed border-line font-mono text-xs text-slate-500">
+            <div className="grid size-full place-items-center border border-dashed border-line font-mono text-xs text-slate-400">
               Photo not added yet: public{photo.src}
             </div>
           )}

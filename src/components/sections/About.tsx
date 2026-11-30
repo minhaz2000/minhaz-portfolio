@@ -61,7 +61,7 @@ export function About() {
               ) : (
                 // Placeholder until public/images/profile.jpg is added
                 <div className="grid size-full place-items-center">
-                  <span className="font-serif text-5xl italic text-slate-500" aria-hidden="true">
+                  <span className="font-serif text-5xl italic text-slate-400" aria-hidden="true">
                     {identity.monogram}
                   </span>
                 </div>
@@ -75,7 +75,7 @@ export function About() {
           <dl className="mt-8 space-y-4 border-t border-line pt-6 text-sm">
             {facts.map((f) => (
               <div key={f.label}>
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-500">{f.label}</dt>
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400">{f.label}</dt>
                 <dd className="mt-1 text-slate-200">
                   {f.href ? (
                     <a href={f.href} className="break-all underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent">

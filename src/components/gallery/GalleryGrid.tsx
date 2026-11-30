@@ -63,7 +63,7 @@ export function GalleryGrid({ photos, filterable = false }: { photos: ResolvedPh
                   />
                 ) : (
                   // development-only placeholder (missing files are hidden in production)
-                  <div className="grid aspect-[4/3] place-items-center bg-navy-900 p-4 text-center font-mono text-[11px] text-slate-500">
+                  <div className="grid aspect-[4/3] place-items-center bg-navy-900 p-4 text-center font-mono text-[11px] text-slate-400">
                     <span>
                       Add photo:
                       <br />
@@ -74,7 +74,7 @@ export function GalleryGrid({ photos, filterable = false }: { photos: ResolvedPh
               </button>
               <figcaption className="mt-2 flex items-baseline justify-between gap-3">
                 <span className="text-sm text-slate-300">{photo.caption}</span>
-                <span className="shrink-0 font-mono text-[11px] text-slate-500">
+                <span className="shrink-0 font-mono text-[11px] text-slate-400">
                   Fig. {String(i + 1).padStart(2, "0")}
                 </span>
               </figcaption>

@@ -25,7 +25,7 @@ function Authors({ paper }: { paper: PublishedPaper }) {
           </span>
         ))}
       </p>
-      {hasEqual && <p className="mt-1 font-mono text-[11px] text-slate-500">* Equal contribution</p>}
+      {hasEqual && <p className="mt-1 font-mono text-[11px] text-slate-400">* Equal contribution</p>}
     </>
   );
 }
@@ -42,7 +42,7 @@ function PaperEntry({ paper }: { paper: PublishedPaper }) {
   return (
     <article className="grid gap-6 border-t border-line pt-8 md:grid-cols-[8rem_1fr] md:gap-10">
       {/* year in the margin */}
-      <div className="font-serif text-4xl text-slate-500 md:text-5xl">{paper.date.slice(0, 4)}</div>
+      <div className="font-serif text-4xl text-slate-400 md:text-5xl">{paper.date.slice(0, 4)}</div>
 
       <div>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[11px] uppercase tracking-wider">
@@ -74,7 +74,7 @@ function PaperEntry({ paper }: { paper: PublishedPaper }) {
           ))}
         </dl>
 
-        {paper.note && <p className="mt-6 font-mono text-xs text-slate-500">Note: {paper.note}</p>}
+        {paper.note && <p className="mt-6 font-mono text-xs text-slate-400">Note: {paper.note}</p>}
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
           {links.map((l) => (
@@ -93,7 +93,7 @@ function PaperEntry({ paper }: { paper: PublishedPaper }) {
         </div>
 
         <details className="group mt-4 max-w-3xl">
-          <summary className="cursor-pointer font-mono text-xs text-slate-500 hover:text-slate-300">
+          <summary className="cursor-pointer font-mono text-xs text-slate-400 hover:text-slate-300">
             View BibTeX
           </summary>
           <pre className="mt-3 overflow-x-auto border border-line bg-navy-900 p-4 font-mono text-xs leading-relaxed text-slate-300">
@@ -122,7 +122,7 @@ export function Publications() {
           <ul className="mt-4 space-y-4">
             {papersUnderReview.map((p) => (
               <li key={p.title} className="grid gap-2 border-t border-line pt-6 md:grid-cols-[8rem_1fr] md:gap-10">
-                <span className="font-mono text-xs text-slate-500">{p.submitted}</span>
+                <span className="font-mono text-xs text-slate-400">{p.submitted}</span>
                 <div>
                   <p className="max-w-3xl font-serif text-xl leading-snug text-white">{p.title}</p>
                   <p className="mt-2 text-sm text-slate-400">
