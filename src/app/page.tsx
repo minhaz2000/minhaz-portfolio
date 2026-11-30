@@ -6,6 +6,9 @@ import { ResearchInProgress } from "@/components/sections/ResearchInProgress";
 import { Experience } from "@/components/sections/Experience";
 import { Projects } from "@/components/sections/Projects";
 import { Awards } from "@/components/sections/Awards";
+import { Skills } from "@/components/sections/Skills";
+import { Education } from "@/components/sections/Education";
+import { Leadership } from "@/components/sections/Leadership";
 
 // Home page. Sections are added phase by phase in the order from the brief.
 export default function Home() {
@@ -19,6 +22,9 @@ export default function Home() {
       <Experience />
       <Projects />
       <Awards />
+      <Skills />
+      <Education />
+      <Leadership />
     </>
   );
 }

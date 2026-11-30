@@ -576,7 +576,7 @@ export const leadership: LeadershipItem[] = [
   },
   { role: "Volunteer", context: "Unlock The Algorithm, Fall 2023" },
   {
-    role: "Contestant",
+    role: "Contests",
     context: "Take-Off Contest (Computer Programming Club, DIU); ICPC Preliminary Dhaka Site 2023",
   },
 ];
