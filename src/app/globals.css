@@ -3,18 +3,19 @@
 /*
  * Theme: dark tech, matching the LinkedIn banner.
  * One accent colour (teal); "accent-strong" is only a lighter hover/focus shade.
- * Use as Tailwind utilities, e.g. bg-navy-950, text-accent, border-line.
+ * Use as Tailwind utilities, e.g. bg-navy-950, text-accent, border-line, font-serif.
  */
 @theme {
   --color-navy-950: #0b1426; /* page background */
-  --color-navy-900: #101b31; /* raised surfaces (cards) */
+  --color-navy-900: #101b31; /* raised surfaces */
   --color-navy-800: #17243f; /* hover surfaces */
-  --color-line: #22314f; /* soft borders */
+  --color-line: #22314f; /* hairlines and soft borders */
 
   --color-accent: #2dd4bf; /* teal */
   --color-accent-strong: #5eead4; /* lighter teal for hover/focus */
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), "Times New Roman", Times, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
@@ -28,6 +29,17 @@
 
   body {
     @apply bg-navy-950 font-sans text-slate-300 antialiased;
+  }
+
+  /* Subtle film-grain texture over the whole page (static SVG noise, no animation). */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   ::selection {

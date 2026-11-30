@@ -28,6 +28,7 @@ import type {
   PublishedPaper,
   ResearchInProgressItem,
   ResearchInterest,
+  SectionMeta,
   SkillGroup,
 } from "./types";
 
@@ -65,14 +66,35 @@ export const identity: Identity = {
 
 export const nav: NavItem[] = [
   { id: "about", label: "About" },
-  { id: "research", label: "Research" },
+  { id: "research", label: "Research", includes: ["publications", "research-in-progress"] },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "awards", label: "Awards" },
   { id: "skills", label: "Skills" },
-  { id: "education", label: "Education" },
+  { id: "education", label: "Education", includes: ["leadership", "gallery"] },
   { id: "contact", label: "Contact" },
 ];
+
+/* ------------------------------------------------------------------ */
+/* Section headings. The ORDER here sets the numbers ("01 / About").   */
+/* ------------------------------------------------------------------ */
+
+export const sections = {
+  about: { label: "About", title: "Who I am" },
+  research: { label: "Research", title: "Research interests" },
+  publications: { label: "Publications", title: "Publications" },
+  "research-in-progress": { label: "In progress", title: "Research in progress" },
+  experience: { label: "Experience", title: "Experience" },
+  projects: { label: "Projects", title: "Selected projects" },
+  awards: { label: "Awards", title: "Awards & hackathons" },
+  skills: { label: "Skills", title: "Skills" },
+  education: { label: "Education", title: "Education & certifications" },
+  leadership: { label: "Leadership", title: "Leadership & volunteering" },
+  gallery: { label: "Gallery", title: "Moments" },
+  contact: { label: "Contact", title: "Get in touch" },
+} satisfies Record<string, SectionMeta>;
+
+export type SectionId = keyof typeof sections;
 
 /* ------------------------------------------------------------------ */
 /* 4.2 Hero                                                            */

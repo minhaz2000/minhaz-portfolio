@@ -39,6 +39,8 @@ export type NavItem = {
   /** id of the section on the home page */
   id: string;
   label: string;
+  /** other section ids that should also highlight this nav item */
+  includes?: string[];
 };
 
 export type HeroButton = {
@@ -206,4 +208,10 @@ export type Contact = {
 
 export type Footer = {
   builtWith: string;
+};
+
+/** Small label + heading shown at the top of each home-page section. */
+export type SectionMeta = {
+  label: string;
+  title: string;
 };

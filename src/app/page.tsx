@@ -1,14 +1,12 @@
-import { identity } from "@/data/content";
+import { Hero } from "@/components/sections/Hero";
+import { About } from "@/components/sections/About";
 
-// Temporary placeholder. Sections are built from Phase 2 onwards.
+// Home page. Sections are added phase by phase in the order from the brief.
 export default function Home() {
   return (
-    <main className="grid min-h-screen place-items-center p-8 text-center">
-      <div>
-        <p className="font-mono text-sm text-accent">Phase 1 · setup complete</p>
-        <h1 className="mt-2 text-3xl font-semibold text-white">{identity.name}</h1>
-        <p className="mt-1 text-slate-400">{identity.title}</p>
-      </div>
-    </main>
+    <>
+      <Hero />
+      <About />
+    </>
   );
 }
