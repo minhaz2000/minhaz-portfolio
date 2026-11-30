@@ -90,7 +90,8 @@ export type PublishedPaper = {
   openAccess: boolean;
   badge: string;
   summary: string;
-  results: string[];
+  /** key results, shown as large figures, e.g. { value: "99.10 ± 0.22%", label: "Accuracy on BRISC 2025" } */
+  results: { value: string; label: string }[];
   note?: string;
   links: {
     paper: string;

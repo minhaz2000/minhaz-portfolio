@@ -193,13 +193,14 @@ export const publications: PublishedPaper[] = [
     summary:
       "HSANet, an EfficientNet-B3-based network with multi-scale and dual attention modules, plus Evidential Deep Learning for prediction uncertainty and calibrated confidence; FairCELoss for class imbalance; Grad-CAM for explainability.",
     results: [
-      "99.10 ± 0.22% accuracy on BRISC 2025",
-      "96.35 ± 0.91% accuracy on PMRAM-BD",
+      { value: "99.10 ± 0.22%", label: "Accuracy on BRISC 2025" },
+      { value: "96.35 ± 0.91%", label: "Accuracy on PMRAM-BD" },
     ],
     note: "Undergraduate thesis work.",
     links: {
-      paper: "TODO: Springer URL",
-      doi: "TODO: add paper DOI",
+      paper: "https://link.springer.com/article/10.1007/s44163-026-02386-7",
+      // bare DOI; the DOI button links to https://doi.org/<doi>
+      doi: "10.1007/s44163-026-02386-7",
       code: "TODO: code URL (button hidden until added)",
     },
   },
