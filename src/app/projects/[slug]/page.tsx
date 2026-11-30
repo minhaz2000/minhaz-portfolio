@@ -5,7 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Trophy } from "lucide-react";
 import { projects } from "@/data/content";
-import { publicFileExists } from "@/lib/assets";
+import { imageSize, publicFileExists } from "@/lib/assets";
 import { projectNumber } from "@/lib/projects";
 import { Pill } from "@/components/ui/Pill";
 import { ProjectCover } from "@/components/ui/ProjectCover";
@@ -73,9 +73,11 @@ function ProjectDetail({ slug }: { slug: string }) {
         </p>
       )}
 
+      {/* real images are shown uncropped; the placeholder keeps a 2:1 box */}
       <ProjectCover
         project={project}
         available={publicFileExists(project.cover)}
+        natural={imageSize(project.cover)}
         sizes="(min-width: 1152px) 1088px, 100vw"
         priority
         className="mt-10 aspect-[16/8] border border-line"

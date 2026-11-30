@@ -76,20 +76,40 @@ function PlaceholderCover({ project }: { project: Project }) {
   );
 }
 
-/** Project cover: the real image when available, otherwise a generated placeholder. */
+/**
+ * Project cover: the real image when available, otherwise a generated placeholder.
+ * - default: fills the box given by `className` (cards crop to their aspect ratio)
+ * - `natural`: pass the image's real size to show it uncropped at its own proportions
+ *   (used on the project detail page); the placeholder then uses `className`'s box.
+ */
 export function ProjectCover({
   project,
   available,
   sizes,
   priority,
   className,
+  natural,
 }: {
   project: Project;
   available: boolean;
   sizes: string;
   priority?: boolean;
   className?: string;
+  natural?: { width: number; height: number } | null;
 }) {
+  if (available && natural) {
+    return (
+      <Image
+        src={project.cover}
+        alt={`${project.title} cover image`}
+        width={natural.width}
+        height={natural.height}
+        sizes={sizes}
+        priority={priority}
+        className="mt-10 h-auto w-full border border-line"
+      />
+    );
+  }
   return (
     <div className={cn("relative overflow-hidden", className)}>
       {available ? (

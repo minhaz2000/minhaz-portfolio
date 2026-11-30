@@ -10,9 +10,9 @@ Images and files appear automatically once they exist at the exact path below.
 - [ ] **`NEXT_PUBLIC_SITE_URL`** on Vercel = your real address, then redeploy (`DEPLOY.md`, Step B5)
 - [x] **Profile photo**: `public/images/profile.jpg`
       (portrait, about 4:5, at least 800 px wide; replaces the "MRM" placeholder in About)
-- [ ] **CV**: `public/cv/Md-Minhazur-Rahman-Mim-CV.pdf`
+- [x] **CV**: `public/cv/Md-Minhazur-Rahman-Mim-CV.pdf`
       (the **Download CV** button in the hero appears once this file exists)
-- [ ] **GitHub profile URL**: `content.ts` → `identity.socials` → `github`
+- [x] **GitHub profile URL**: `content.ts` → `identity.socials` → `github`
       (the icon appears in the hero, contact section, footer and search-engine data)
 - [ ] **Contact form**: Resend account + `RESEND_API_KEY` on Vercel, then redeploy (`DEPLOY.md`, Part C)
 
@@ -21,13 +21,13 @@ Images and files appear automatically once they exist at the exact path below.
 - [ ] **Google Scholar URL**: `content.ts` → `identity.socials` → `scholar`
 - [ ] **ORCID URL**: `content.ts` → `identity.socials` → `orcid`
 - [ ] **HSANet code link** (optional): `content.ts` → `publications[0].links.code`
-- [ ] **Nirapod demo link**: `content.ts` → project `nirapod` → `links.demo`
+- [x] **Nirapod demo link**: `content.ts` → project `nirapod` → `links.demo`
 - [ ] **JomiGraph tags**: confirm or replace `["Temporal Graph", "Land Records"]`
 - [ ] **Project cover images**: `public/images/projects/<slug>.jpg`
       (landscape 16:10, about 1600 × 1000; until then, a generated pattern is shown)
-  - [ ] `ghostgpu.jpg`
-  - [ ] `nirapod.jpg`
-  - [ ] `jomigraph.jpg`
+  - [x] `ghostgpu.jpg`
+  - [x] `nirapod.jpg`
+  - [x] `jomigraph.jpg`
   - [ ] `face-verification-liveness.jpg`
   - [ ] `mixed-traffic-analytics.jpg`
   - [ ] `comparative-modeling.jpg`
