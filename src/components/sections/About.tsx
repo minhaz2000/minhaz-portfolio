@@ -67,9 +67,6 @@ export function About() {
                 </div>
               )}
             </div>
-            <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-wider text-slate-400">
-              Fig. 1 · {identity.name}
-            </figcaption>
           </figure>
 
           <dl className="mt-8 space-y-4 border-t border-line pt-6 text-sm">

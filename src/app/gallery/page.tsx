@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   openGraph: { url: "/gallery" },
 };
 
-export default function GalleryPage() {
-  const photos = resolvePhotos();
+export default async function GalleryPage() {
+  const photos = await resolvePhotos();
 
   return (
     <div className="mx-auto max-w-6xl px-5 pb-24 pt-12 sm:px-8">

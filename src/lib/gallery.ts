@@ -10,7 +10,7 @@ export type ResolvedPhoto = GalleryPhoto & { size: { width: number; height: numb
  * so the live site never shows empty frames. In development they appear as
  * placeholders, so you can see where each photo will go.
  */
-export function resolvePhotos(photos: GalleryPhoto[] = galleryPhotos): ResolvedPhoto[] {
-  const resolved = photos.map((p) => ({ ...p, size: imageSize(p.src) }));
+export async function resolvePhotos(photos: GalleryPhoto[] = galleryPhotos): Promise<ResolvedPhoto[]> {
+  const resolved = await Promise.all(photos.map(async (p) => ({ ...p, size: await imageSize(p.src) })));
   return process.env.NODE_ENV === "production" ? resolved.filter((p) => p.size) : resolved;
 }

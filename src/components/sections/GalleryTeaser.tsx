@@ -6,8 +6,8 @@ import { Section } from "@/components/ui/Section";
 import { GalleryGrid } from "@/components/gallery/GalleryGrid";
 
 /** Home-page teaser: up to 6 featured photos and a link to /gallery. Hidden when there are none. */
-export function GalleryTeaser() {
-  const photos = resolvePhotos(galleryPhotos.filter((p) => p.featured)).slice(0, 6);
+export async function GalleryTeaser() {
+  const photos = (await resolvePhotos(galleryPhotos.filter((p) => p.featured))).slice(0, 6);
   if (photos.length === 0) return null;
 
   return (

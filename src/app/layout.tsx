@@ -6,6 +6,7 @@ import { siteUrl } from "@/lib/site";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MotionProvider } from "@/components/providers/MotionProvider";
+import { SiteBackground } from "@/components/hero-bg/SiteBackground";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -19,7 +20,11 @@ const newsreader = Newsreader({
   style: ["normal", "italic"],
 });
 
-/** Site-wide SEO defaults. Pages override title/description where needed. */
+/**
+ * Site-wide SEO defaults. Pages override title/description where needed.
+ * Canonical URLs are set per page (home, gallery, projects), never here,
+ * so no page can inherit the home page's canonical by accident.
+ */
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
@@ -37,7 +42,6 @@ export const metadata: Metadata = {
     "machine learning engineer",
     ...researchInterests.map((r) => r.title),
   ],
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -71,6 +75,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        {/* fixed, full-screen animated background behind every page */}
+        <SiteBackground />
         <MotionProvider>
           <Navbar />
           <main id="main" className="flex-1">

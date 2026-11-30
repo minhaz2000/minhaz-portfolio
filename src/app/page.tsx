@@ -15,6 +15,12 @@ import { Leadership } from "@/components/sections/Leadership";
 import { GalleryTeaser } from "@/components/sections/GalleryTeaser";
 import { Contact } from "@/components/sections/Contact";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
 // Home page. Sections are added phase by phase in the order from the brief.
 export default function Home() {
   return (

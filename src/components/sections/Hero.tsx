@@ -3,7 +3,6 @@ import { hero, identity } from "@/data/content";
 import { publicFileExists } from "@/lib/assets";
 import { ButtonLink } from "@/components/ui/Button";
 import { SocialLinks } from "@/components/ui/SocialLinks";
-import { HeroBackground } from "@/components/hero-bg/HeroBackground";
 
 /**
  * Hero. Text is rendered without entrance animation on purpose,
@@ -17,11 +16,12 @@ export function Hero() {
   const [first, ...rest] = identity.title.split("·").map((s) => s.trim());
 
   return (
+    // the animated background is site-wide (SiteBackground in the layout); #hero controls its dimming
     <section
+      id="hero"
       aria-labelledby="hero-title"
       className="relative isolate -mt-16 flex min-h-[92svh] items-center pt-16"
     >
-      <HeroBackground />
 
       <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
         {/* currently seeking */}

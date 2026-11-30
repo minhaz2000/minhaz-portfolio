@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
+import { cacheLife } from "next/cache";
 import path from "node:path";
 
 /*
@@ -19,7 +20,11 @@ export function publicFileExists(src: string): boolean {
  * Used so gallery images can reserve their space (no layout shift).
  * Returns null if the file is missing or the format is unknown.
  */
-export function imageSize(src: string): { width: number; height: number } | null {
+export async function imageSize(src: string): Promise<{ width: number; height: number } | null> {
+  // Cached: the file is read once at build time. (Cache Components does not allow
+  // uncached synchronous file reads while a page is being prerendered.)
+  "use cache";
+  cacheLife("max");
   if (!publicFileExists(src)) return null;
   const buf = readFileSync(publicPath(src));
 

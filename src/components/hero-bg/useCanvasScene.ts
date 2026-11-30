@@ -31,8 +31,9 @@ export type Scene = {
 
 /** Elapsed time used for the single static frame in reduced-motion mode. */
 const STATIC_FRAME_T = 4200;
-/** Frame budget: 30 fps is plenty for slow ambient motion and halves the work. */
+/** Frame budget: 30 fps (24 on phones) is plenty for slow ambient motion. */
 const FRAME_MS = 1000 / 30;
+const FRAME_MS_COMPACT = 1000 / 24;
 
 export function useCanvasScene(
   canvasRef: RefObject<HTMLCanvasElement | null>,
@@ -74,7 +75,7 @@ export function useCanvasScene(
     function loop(now: number) {
       raf = requestAnimationFrame(loop);
       const dt = now - last;
-      if (dt < FRAME_MS - 1) return; // skip frames above 30 fps
+      if (dt < (state.compact ? FRAME_MS_COMPACT : FRAME_MS) - 1) return; // frame cap
       last = now;
       elapsed += Math.min(dt, 50); // clamp after tab switches
       scene.draw(state, elapsed, Math.min(dt, 50));
