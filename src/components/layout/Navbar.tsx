@@ -65,6 +65,8 @@ export function Navbar() {
 
   // On sub-pages, anchor links point back to the home page.
   const href = (id: string) => (isHome ? `#${id}` : `/#${id}`);
+  // Highlight: the section in view on the home page; "Projects" on project pages.
+  const current = isHome ? active : pathname.startsWith("/projects") ? "projects" : null;
 
   return (
     <header
@@ -89,11 +91,11 @@ export function Navbar() {
             <li key={item.id}>
               <a
                 href={href(item.id)}
-                aria-current={active === item.id ? "true" : undefined}
+                aria-current={current === item.id ? "true" : undefined}
                 className={cn(
                   "relative px-3 py-2 text-sm transition-colors",
                   "after:absolute after:inset-x-3 after:-bottom-px after:h-px after:origin-left after:bg-accent after:transition-transform",
-                  active === item.id
+                  current === item.id
                     ? "text-white after:scale-x-100"
                     : "text-slate-400 after:scale-x-0 hover:text-white",
                 )}
@@ -128,10 +130,10 @@ export function Navbar() {
               <a
                 href={href(item.id)}
                 onClick={() => setOpen(false)}
-                aria-current={active === item.id ? "true" : undefined}
+                aria-current={current === item.id ? "true" : undefined}
                 className={cn(
                   "block rounded-md px-3 py-3 text-base",
-                  active === item.id ? "text-accent" : "text-slate-200 hover:bg-navy-800",
+                  current === item.id ? "text-accent" : "text-slate-200 hover:bg-navy-800",
                 )}
               >
                 {item.label}

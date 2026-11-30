@@ -442,6 +442,7 @@ export const awards: Award[] = [
     result: "Finalist",
     event: "International AI Builders Congress 2026",
     detail: "Nirapod, Team Lead",
+    project: "nirapod",
     note: "Final round on 26 Dec 2026",
   },
   {
@@ -449,24 +450,28 @@ export const awards: Award[] = [
     result: "Finalist",
     event: "DIU LandTech Innovation Hackathon 2026",
     detail: "JomiGraph",
+    project: "jomigraph",
   },
   {
     date: "Jul 2026",
     result: "Top 10 of 108 teams",
     event: "DIU AI Innovation Hackathon 2026",
     detail: "GhostGPU, ML Lead",
+    project: "ghostgpu",
   },
   {
     date: "Dec 2024",
     result: "1st Runner-Up",
     event: "HireEase, OOP project",
     detail: "FIST, DIU",
+    project: "hireease",
   },
   {
     date: "Dec 2023",
     result: "1st Runner-Up",
     event: "VocabSmart, DSA project",
     detail: "FIST, DIU",
+    project: "vocabsmart",
   },
 ];
 

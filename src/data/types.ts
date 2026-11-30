@@ -158,6 +158,8 @@ export type Award = {
   detail?: string;
   /** optional note, e.g. upcoming final round */
   note?: string;
+  /** optional project slug, links the award to /projects/[slug] */
+  project?: string;
 };
 
 export type SkillGroup = {
