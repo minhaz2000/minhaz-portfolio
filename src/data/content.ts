@@ -68,7 +68,7 @@ export const nav: NavItem[] = [
   { id: "about", label: "About" },
   { id: "research", label: "Research", includes: ["publications", "research-in-progress"] },
   { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
+  { id: "projects", label: "Projects", includes: ["projects-in-progress"] },
   { id: "awards", label: "Awards" },
   { id: "skills", label: "Skills" },
   { id: "education", label: "Education", includes: ["leadership", "gallery"] },
@@ -86,6 +86,7 @@ export const sections = {
   "research-in-progress": { label: "In progress", title: "Research in progress" },
   experience: { label: "Experience", title: "Experience" },
   projects: { label: "Projects", title: "Selected projects" },
+  "projects-in-progress": { label: "In progress", title: "Projects in progress" },
   awards: { label: "Awards", title: "Awards & hackathons" },
   skills: { label: "Skills", title: "Skills" },
   education: { label: "Education", title: "Education & certifications" },
@@ -258,7 +259,9 @@ export const projectCategories: ("All" | ProjectCategory)[] = [
   "Course Projects",
 ];
 
-// TODO: add cover images at public/images/projects/<slug>.jpg (placeholder shown until then)
+// Cover images: public/images/projects/<slug>.jpg (a generated placeholder is shown until then).
+// Projects with `inProgress: true` are shown in the "Projects in progress" section, not the grid;
+// keep them at the end of the list so the numbering (P-01, P-02, …) has no gaps.
 export const projects: Project[] = [
   {
     slug: "ghostgpu",
@@ -310,8 +313,64 @@ export const projects: Project[] = [
     ],
     // TODO: confirm tags / tech stack for JomiGraph
     tags: ["Temporal Graph", "Land Records"],
-    links: {},
+    links: { repo: "https://github.com/minhaz2000/LandTech" },
     cover: "/images/projects/jomigraph.jpg",
+    gallery: [],
+  },
+  {
+    slug: "banglascript-compiler",
+    title: "BanglaScript Compiler",
+    category: "Course Projects",
+    summary: "A Bangla-language compiler (Python, 7th semester).",
+    description: ["A Bangla-language compiler written in Python (7th semester)."],
+    tags: ["Python", "Compiler Design"],
+    links: {},
+    cover: "/images/projects/banglascript-compiler.jpg",
+    gallery: [],
+  },
+  {
+    slug: "pdas",
+    title: "PDAS: Plagiarism Detector & Alert System",
+    category: "Course Projects",
+    summary:
+      "Bash tool for Ubuntu/Debian that extracts text from PDF/DOCX, computes pairwise Jaccard similarity and emails alerts above a threshold.",
+    description: [
+      "Bash tool for Ubuntu/Debian: extracts text from PDF/DOCX, computes pairwise Jaccard similarity, emails alerts above a threshold.",
+      "CSE324 Operating Systems Lab.",
+    ],
+    tags: ["Bash", "Linux"],
+    links: { repo: "https://github.com/talimafrid/Plagiarism-Detector-Alert-System" },
+    cover: "/images/projects/pdas.jpg",
+    gallery: [],
+  },
+  {
+    slug: "hireease",
+    title: "HireEase",
+    badge: "1st Runner-Up",
+    category: "Course Projects",
+    summary:
+      "Job platform. 4th-semester Object-Oriented Programming project, team Mighty Mavericks.",
+    description: [
+      "Job platform built as the 4th-semester Object-Oriented Programming project, team Mighty Mavericks.",
+    ],
+    tags: ["Object-Oriented Programming"],
+    links: { demo: "https://sites.google.com/diu.edu.bd/themaverics/home", demoLabel: "Project site" },
+    cover: "/images/projects/hireease.jpg",
+    gallery: [],
+  },
+  {
+    slug: "vocabsmart",
+    title: "VocabSmart",
+    badge: "1st Runner-Up",
+    category: "Course Projects",
+    summary:
+      "Data Structures & Algorithms project, 2nd semester, team Mighty Mavericks.",
+    description: [
+      "Data Structures & Algorithms project, 2nd semester, team Mighty Mavericks.",
+    ],
+    tags: ["Data Structures & Algorithms"],
+    links: { demo: "https://sites.google.com/diu.edu.bd/mightymaverics", demoLabel: "Project site" },
+    cover: "/images/projects/vocabsmart.jpg",
     gallery: [],
   },
   {
@@ -346,90 +405,6 @@ export const projects: Project[] = [
     tags: ["Object Detection", "Dhaka-AI", "UA-DETRAC", "VS13"],
     links: {},
     cover: "/images/projects/mixed-traffic-analytics.jpg",
-    gallery: [],
-  },
-  {
-    slug: "comparative-modeling",
-    title: "Comparative Modeling",
-    category: "Research",
-    summary:
-      "ResNet-18 on CIFAR-100 vs LightGBM on Duolingo forgetting data, comparing deep learning and gradient boosting.",
-    description: [
-      "ResNet-18 on CIFAR-100 vs LightGBM on Duolingo forgetting data, comparing deep learning and gradient boosting.",
-    ],
-    tags: ["ResNet-18", "LightGBM", "CIFAR-100"],
-    links: {},
-    cover: "/images/projects/comparative-modeling.jpg",
-    gallery: [],
-  },
-  {
-    slug: "gesture-controlled-hologram",
-    title: "Vision: Gesture-Controlled Hologram",
-    category: "Computer Vision",
-    summary:
-      "Clap, voice and hand-gesture controlled particle hologram built with Three.js and MediaPipe.",
-    description: [
-      "Clap, voice and hand-gesture controlled particle hologram built with Three.js and MediaPipe.",
-    ],
-    tags: ["Three.js", "MediaPipe"],
-    links: {},
-    cover: "/images/projects/gesture-controlled-hologram.jpg",
-    gallery: [],
-  },
-  {
-    slug: "banglascript-compiler",
-    title: "BanglaScript Compiler",
-    category: "Course Projects",
-    summary: "A Bangla-language compiler (Python, 7th semester).",
-    description: ["A Bangla-language compiler written in Python (7th semester)."],
-    tags: ["Python", "Compiler Design"],
-    links: {},
-    cover: "/images/projects/banglascript-compiler.jpg",
-    gallery: [],
-  },
-  {
-    slug: "pdas",
-    title: "PDAS: Plagiarism Detector & Alert System",
-    category: "Course Projects",
-    summary:
-      "Bash tool for Ubuntu/Debian that extracts text from PDF/DOCX, computes pairwise Jaccard similarity and emails alerts above a threshold.",
-    description: [
-      "Bash tool for Ubuntu/Debian: extracts text from PDF/DOCX, computes pairwise Jaccard similarity, emails alerts above a threshold.",
-      "CSE324 Operating Systems Lab.",
-    ],
-    tags: ["Bash", "Linux"],
-    links: {}, // no repo link
-    cover: "/images/projects/pdas.jpg",
-    gallery: [],
-  },
-  {
-    slug: "hireease",
-    title: "HireEase",
-    badge: "1st Runner-Up",
-    category: "Course Projects",
-    summary:
-      "Job platform. 4th-semester Object-Oriented Programming project, team Mighty Mavericks.",
-    description: [
-      "Job platform built as the 4th-semester Object-Oriented Programming project, team Mighty Mavericks.",
-    ],
-    tags: ["Object-Oriented Programming"],
-    links: {},
-    cover: "/images/projects/hireease.jpg",
-    gallery: [],
-  },
-  {
-    slug: "vocabsmart",
-    title: "VocabSmart",
-    badge: "1st Runner-Up",
-    category: "Course Projects",
-    summary:
-      "Data Structures & Algorithms project, 2nd semester, team Mighty Mavericks.",
-    description: [
-      "Data Structures & Algorithms project, 2nd semester, team Mighty Mavericks.",
-    ],
-    tags: ["Data Structures & Algorithms"],
-    links: {},
-    cover: "/images/projects/vocabsmart.jpg",
     gallery: [],
   },
 ];

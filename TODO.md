@@ -28,14 +28,12 @@ Images and files appear automatically once they exist at the exact path below.
   - [x] `ghostgpu.jpg`
   - [x] `nirapod.jpg`
   - [x] `jomigraph.jpg`
-  - [ ] `face-verification-liveness.jpg`
-  - [ ] `mixed-traffic-analytics.jpg`
-  - [ ] `comparative-modeling.jpg`
-  - [ ] `gesture-controlled-hologram.jpg`
-  - [ ] `banglascript-compiler.jpg`
+  - [ ] `face-verification-liveness.jpg` (in progress)
+  - [ ] `mixed-traffic-analytics.jpg` (in progress)
+  - [x] `banglascript-compiler.jpg`
   - [ ] `pdas.jpg`
-  - [ ] `hireease.jpg`
-  - [ ] `vocabsmart.jpg`
+  - [x] `hireease.jpg`
+  - [x] `vocabsmart.jpg`
 - [x] **Gallery photos**: `public/gallery/ai-hackathon-2026/`
   - [x] `presenting.jpg`: "Presenting GhostGPU to the judges"
   - [x] `team.jpg`: "Team NeuroAccel at the Final Round"

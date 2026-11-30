@@ -7,7 +7,7 @@ import { GitHubIcon } from "./icons";
 export function ProjectLinks({ project, className }: { project: Project; className?: string }) {
   const links = [
     { label: "Code", href: project.links.repo, icon: <GitHubIcon className="size-3.5" /> },
-    { label: "Live demo", href: project.links.demo, icon: <ExternalLink className="size-3.5" aria-hidden="true" /> },
+    { label: project.links.demoLabel ?? "Live demo", href: project.links.demo, icon: <ExternalLink className="size-3.5" aria-hidden="true" /> },
   ].filter((l) => hasValue(l.href));
   if (!links.length) return null;
 

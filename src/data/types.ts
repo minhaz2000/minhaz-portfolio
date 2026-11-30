@@ -142,6 +142,8 @@ export type Project = {
   links: {
     repo?: string;
     demo?: string;
+    /** button text for `demo`, default "Live demo" (e.g. "Project site") */
+    demoLabel?: string;
   };
   /** Path under /public. A placeholder graphic is shown until the file exists. */
   cover: string;

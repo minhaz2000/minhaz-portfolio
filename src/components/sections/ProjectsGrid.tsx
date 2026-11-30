@@ -16,15 +16,20 @@ type Filter = (typeof projectCategories)[number];
  * Filterable project grid. Each card links to /projects/[slug]
  * (a "stretched" title link covers the card; repo/demo links sit above it).
  */
+// In-progress projects have their own section (ProjectsInProgress).
+const gridProjects = projects.filter((p) => !p.inProgress);
+const count = (f: Filter) => (f === "All" ? gridProjects.length : gridProjects.filter((p) => p.category === f).length);
+// only show filter tabs that have projects
+const filters = projectCategories.filter((f) => count(f) > 0);
+
 export function ProjectsGrid({ covers }: { covers: Record<string, boolean> }) {
   const [filter, setFilter] = useState<Filter>("All");
-  const visible = filter === "All" ? projects : projects.filter((p) => p.category === filter);
-  const count = (f: Filter) => (f === "All" ? projects.length : projects.filter((p) => p.category === f).length);
+  const visible = filter === "All" ? gridProjects : gridProjects.filter((p) => p.category === filter);
 
   return (
     <>
       <div role="group" aria-label="Filter projects by category" className="-mx-5 flex gap-x-1 overflow-x-auto border-b border-line px-5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
-        {projectCategories.map((f) => (
+        {filters.map((f) => (
           <button
             key={f}
             type="button"

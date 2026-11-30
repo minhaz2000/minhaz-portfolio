@@ -7,6 +7,7 @@ import { Publications } from "@/components/sections/Publications";
 import { ResearchInProgress } from "@/components/sections/ResearchInProgress";
 import { Experience } from "@/components/sections/Experience";
 import { Projects } from "@/components/sections/Projects";
+import { ProjectsInProgress } from "@/components/sections/ProjectsInProgress";
 import { Awards } from "@/components/sections/Awards";
 import { Skills } from "@/components/sections/Skills";
 import { Education } from "@/components/sections/Education";
@@ -26,6 +27,7 @@ export default function Home() {
       <ResearchInProgress />
       <Experience />
       <Projects />
+      <ProjectsInProgress />
       <Awards />
       <Skills />
       <Education />
