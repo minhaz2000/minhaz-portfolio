@@ -8,7 +8,7 @@ Images and files appear automatically once they exist at the exact path below.
 
 - [ ] **Deploy** the site (see `DEPLOY.md`, Parts A and B)
 - [ ] **`NEXT_PUBLIC_SITE_URL`** on Vercel = your real address, then redeploy (`DEPLOY.md`, Step B5)
-- [ ] **Profile photo**: `public/images/profile.jpg`
+- [x] **Profile photo**: `public/images/profile.jpg`
       (portrait, about 4:5, at least 800 px wide; replaces the "MRM" placeholder in About)
 - [ ] **CV**: `public/cv/Md-Minhazur-Rahman-Mim-CV.pdf`
       (the **Download CV** button in the hero appears once this file exists)
@@ -36,11 +36,10 @@ Images and files appear automatically once they exist at the exact path below.
   - [ ] `pdas.jpg`
   - [ ] `hireease.jpg`
   - [ ] `vocabsmart.jpg`
-- [ ] **Gallery photos**: `public/gallery/ai-hackathon-2026/`
-      (the gallery teaser on the home page appears once at least one exists)
-  - [ ] `presenting.jpg`: "Presenting GhostGPU to the judges"
-  - [ ] `team.jpg`: "Team NeuroAccel at the Final Round"
-  - [ ] `certificate.jpg`: "Final Round certificate"
+- [x] **Gallery photos**: `public/gallery/ai-hackathon-2026/`
+  - [x] `presenting.jpg`: "Presenting GhostGPU to the judges"
+  - [x] `team.jpg`: "Team NeuroAccel at the Final Round"
+  - [x] `certificate.jpg`: "Final Round certificate"
 
 ## 3. Dated updates
 

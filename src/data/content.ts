@@ -276,7 +276,10 @@ export const projects: Project[] = [
     tags: ["Python", "XGBoost", "scikit-learn", "FastAPI", "Anomaly Detection"],
     links: { repo: "https://github.com/Remon-771/ghost_gpu" },
     cover: "/images/projects/ghostgpu.jpg",
-    gallery: [],
+    gallery: [
+      { src: "/gallery/ai-hackathon-2026/presenting.jpg", alt: "Presenting GhostGPU to the judges" },
+      { src: "/gallery/ai-hackathon-2026/team.jpg", alt: "Team NeuroAccel at the Final Round" },
+    ],
   },
   {
     slug: "nirapod",
