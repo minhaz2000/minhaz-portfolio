@@ -2,6 +2,9 @@
 
 Personal portfolio website built with Next.js (App Router), TypeScript, Tailwind CSS and Framer Motion. Deployed on Vercel.
 
+> **Putting the site online:** see [`DEPLOY.md`](DEPLOY.md).
+> **What is still missing (photos, links, CV…):** see [`TODO.md`](TODO.md).
+
 ## Quick start
 
 ```bash
